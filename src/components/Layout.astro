@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/portfolio';
+import { sitePath } from '../paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: { path: string; alt: string };
+  type?: 'website' | 'article';
+  frontmatter?: { title: string; description: string };
+}
+
+const { image, frontmatter } = Astro.props;
+const title = frontmatter?.title ?? Astro.props.title ?? '배정민 | Software Engineering Portfolio';
+const description = frontmatter?.description ?? Astro.props.description ??
+  '충북대학교 소프트웨어학부 배정민의 개발 성장 과정, 학부 프로젝트, 교내 활동과 클라우드 실습.';
+const type = Astro.props.type ?? (frontmatter ? 'article' : 'website');
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const socialImage = image && Astro.site && new URL(sitePath(image.path), Astro.site);
+const home = sitePath();
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="ko_KR" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && image && <meta property="og:image" content={socialImage} />}
+    {socialImage && image && <meta property="og:image:alt" content={image.alt} />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="header">
+      <div class="shell nav">
+        <a class="brand" href={home} aria-label="배정민 포트폴리오 홈">JB<span>.</span></a>
+        <nav aria-label="주 메뉴">
+          <a href={`${home}#education`}>학업</a>
+          <a href={`${home}#learning`}>성장 과정</a>
+          <a href={`${home}#projects`}>프로젝트</a>
+          <a href={`${home}#cloud`}>실습</a>
+          <a href={`${home}#activities`}>활동</a>
+        </nav>
+        <a class="nav-github" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      {frontmatter ? (
+        <article class="shell detail blog-post">
+          <h1>{frontmatter.title}</h1>
+          <slot />
+        </article>
+      ) : <slot />}
+    </main>
+    <footer class="shell footer">
+      <strong>{profile.englishName}<span class="accent">.</span></strong>
+      <a class="footer-github" href={profile.github}>github.com/assignmin <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

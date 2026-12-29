@@ -1,0 +1,214 @@
+---
+import Layout from '../components/Layout.astro';
+import { academicProjects } from '../data/projects';
+import { activities, cloudPractice, education, journey, profile, skillGroups } from '../data/portfolio';
+import { sitePath } from '../paths';
+---
+<Layout>
+  <section class="hero shell" id="about" aria-labelledby="profile-name">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> SOFTWARE ENGINEERING STUDENT</p>
+      <h1 id="profile-name">{profile.name} <span>{profile.englishName}</span></h1>
+      <p class="hero-headline" lang="en">Building things.<br /><em>Learning</em> by doing<span class="accent">.</span></p>
+      <p class="intro">충북대학교 소프트웨어학부에서 컴퓨터과학의 기본기를 쌓고 있습니다. 백엔드와 클라우드 인프라, AI 서비스에 관심을 두고 배운 기술을 직접 구현하며 성장하고 있습니다.</p>
+      <div class="hero-actions">
+        <a href="#learning" class="primary">성장 과정 보기 <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="#projects">프로젝트 경험 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <aside class="profile-panel" aria-label="학업 및 관심 분야">
+      <div class="focus-board">
+        <div class="focus-top"><span class="focus-status"><span class="dot"></span> CURRENT FOCUS</span><span>2026</span></div>
+        <a class="focus-item" href="#skills"><span class="focus-symbol" aria-hidden="true">{'{ }'}</span><span><strong>Software foundations</strong><small>프로그래밍 · 컴퓨터 시스템</small></span><span class="focus-arrow" aria-hidden="true">↗</span></a>
+        <a class="focus-item" href="#cloud"><span class="focus-symbol" aria-hidden="true">>_</span><span><strong>Cloud & Backend</strong><small>Linux · 서버 · 데이터베이스</small></span><span class="focus-arrow" aria-hidden="true">↗</span></a>
+        <a class="focus-item" href="#projects"><span class="focus-symbol" aria-hidden="true">▦</span><span><strong>Build & Learn</strong><small>그래픽스 · AI 서비스</small></span><span class="focus-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="profile-meta">
+        <div><dt>학업</dt><dd>{profile.school} {profile.department}<br /><small>{profile.academicYear}</small></dd></div>
+        <div><dt>관심 분야</dt><dd>{profile.interests.join(' · ')}</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <div class="shell section academics">
+    <section id="education" aria-labelledby="education-heading" data-reveal>
+      <div class="section-head">
+        <p class="eyebrow">EDUCATION</p>
+        <h2 id="education-heading">학업<span class="accent">.</span></h2>
+      </div>
+      <div class="education-panel education-compact">
+        <div class="edu-monogram" aria-hidden="true">CBNU<span>.</span></div>
+        <div><h3>{profile.school} {profile.department}</h3><p>{education.description}</p></div>
+        <div class="edu-date"><strong>2023 — 현재</strong><span>{profile.academicYear}</span></div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading" data-reveal>
+      <div class="section-head skills-heading">
+        <div><p class="eyebrow">TECHNICAL SKILLS</p><h2 id="skills-heading">기술 스택<span class="accent">.</span></h2></div>
+        <p>학습과 프로젝트에서 사용한 기술</p>
+      </div>
+      <div class="skill-grid">
+        {skillGroups.map((group) => (
+          <article class="skill-tile">
+            <div class="skill-tile-head"><span class="skill-icon" aria-hidden="true">{group.icon === 'code' ? '{ }' : group.icon === 'graphics' ? '▧' : group.icon === 'cloud' ? '▤' : '>_'}</span><div><h3>{group.name}</h3><small>{group.subtitle}</small></div></div>
+            <ul class="skill-technologies" aria-label={group.subtitle}>
+              {group.technologies.map((technology) => <li>{technology}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="section shell journey" id="learning" aria-labelledby="learning-heading">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">DEVELOPMENT JOURNEY</p>
+      <h2 id="learning-heading">개발 성장 과정<span class="accent">.</span></h2>
+      <p>프로그래밍 기초에서 애플리케이션과 3D 그래픽스, 클라우드 인프라까지 경험을 넓혀 왔습니다.</p>
+      <a class="journey-activity-link" href="#activities">교내 해커톤 · SAFE-HOME <span aria-hidden="true">↓</span></a>
+    </div>
+    <ol class="timeline">
+      {journey.map((entry) => (
+        <li class="milestone" data-reveal>
+          <div class="milestone-period">
+            {entry.year ? <time datetime={String(entry.year)}>{entry.period}</time> : entry.period}
+          </div>
+          <div class="milestone-content">
+            <h3>{entry.title}</h3>
+            <p>{entry.description}</p>
+            <div class="evidence-links">
+              {entry.links.map((link) => (
+                <a href={link.url.startsWith('projects/') ? sitePath(link.url) : link.url}>{link.label} <span aria-hidden="true">{link.url.startsWith('#') ? '↓' : '↗'}</span></a>
+              ))}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section shell" id="projects" aria-labelledby="projects-heading">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">PROJECTS</p>
+      <h2 id="projects-heading">프로젝트 경험<span class="accent">.</span></h2>
+    </div>
+    <div class="project-grid">
+      {academicProjects.map((project) => (
+        <a class:list={['project-card', { featured: ['clockwork-village','safe-home'].includes(project.slug), 'safe-home-card': project.slug === 'safe-home' }]} data-reveal href={sitePath(`projects/${project.slug}/`)} aria-labelledby={`card-${project.slug}`}>
+          {project.slug === 'clockwork-village' && (
+            <div class="clockwork-visual" aria-hidden="true">
+              <div class="gear-art"><span class="gear gear-large">⚙</span><span class="gear gear-small">⚙</span></div>
+              <span class="clockwork-caption">3D GRAPHICS · OPENGL</span>
+            </div>
+          )}
+          {project.slug === 'safe-home' && (
+            <div class="safe-home-visual" aria-hidden="true">
+              <div class="home-glyph"><span class="home-roof"></span><span class="home-body"><span class="home-window"></span><span class="home-door"></span></span></div>
+              <div class="safe-home-checks"><span>✓</span><i></i><span>✓</span><i></i><span>✓</span><i></i></div>
+              <span class="clockwork-caption">AI · HOUSING SUPPORT</span>
+            </div>
+          )}
+          {project.image && (
+            <img class="project-image" src={sitePath(project.image.path)} alt={project.image.alt}
+              width={project.image.width} height={project.image.height} loading="lazy" />
+          )}
+          <div class="card-info">
+            <div class="project-card-top">
+              <p class="card-meta">{project.year} · {project.status}</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3 id={`card-${project.slug}`}>{project.name}</h3>
+            <p>{project.description}</p>
+            <ul class="tags" aria-label={project.plannedStack ? "기획 기술 스택" : "사용 기술"}>
+              {project.stack.map((technology) => <li>{technology}</li>)}
+            </ul>
+            <span class="card-action">{project.designOnly ? "프로젝트 기획 보기" : "구현 과정 보기"}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section shell" id="cloud" aria-labelledby="cloud-heading">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">CLOUD PRACTICE</p>
+      <h2 id="cloud-heading">클라우드 실습<span class="accent">.</span></h2>
+    </div>
+    <div class="cloud-panel" data-reveal>
+      <div class="cloud-heading-row">
+        <div><div class="cloud-status-row"><p class="eyebrow">{cloudPractice.context}</p><span class="cloud-status"><span class="dot"></span>{cloudPractice.status}</span></div><h3>{cloudPractice.name}</h3></div>
+        <span class="cloud-hint">구성 요소를 선택해 실습 내용 확인</span>
+      </div>
+      <p class="cloud-description">{cloudPractice.description}</p>
+      <div class="architecture" aria-label="OCI 실습 환경 개념도">
+        <button type="button" class="arch-node arch-local" data-cloud="1" aria-pressed="false">
+          <span class="arch-icon terminal-icon" aria-hidden="true">>_</span><strong>Local Mac</strong><small>SSH 접속</small>
+        </button>
+        <div class="arch-connection" aria-hidden="true"><span>SSH</span><i></i><b>›</b></div>
+        <div class="arch-region">
+          <span class="region-label">ORACLE CLOUD INFRASTRUCTURE</span>
+          <button type="button" class="arch-node arch-compute" data-cloud="0" aria-pressed="true">
+            <span class="arch-icon" aria-hidden="true">▤</span><strong>Compute instance</strong><small>Linux · OpenJDK</small>
+          </button>
+          <div class="arch-services">
+            <button type="button" class="arch-node" data-cloud="3" aria-pressed="false"><span class="arch-icon" aria-hidden="true">▧</span><strong>MySQL</strong><small>DB · 사용자 권한</small></button>
+            <button type="button" class="arch-node" data-cloud="2" aria-pressed="false"><span class="arch-icon" aria-hidden="true">▥</span><strong>Block Volume</strong><small>연결 · 마운트</small></button>
+          </div>
+        </div>
+      </div>
+      <p class="architecture-caption">실습에서 사용한 구성 요소를 단순화한 개념도입니다.</p>
+      <div class="cloud-details" aria-live="polite">
+        {cloudPractice.steps.map((step, i) => (
+          <article class="cloud-detail" data-cloud-detail={i}>
+            <span class="cloud-detail-label">{step.label}</span>
+            <div><h4>{step.title}</h4><p>{step.description}</p><ul class="tags">{step.concepts.map(concept => <li>{concept}</li>)}</ul></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section activities-section" id="activities" aria-labelledby="activities-heading" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">ACTIVITIES</p>
+      <h2 id="activities-heading">활동<span class="accent">.</span></h2>
+    </div>
+    {activities.map((entry) => (
+      <article class="activity-card">
+        <div class="activity-mark" aria-hidden="true">✳</div>
+        <div><p class="card-meta">교내 해커톤</p><h3>{entry.name} <span>·</span> {entry.project}</h3><p>{entry.description}</p><a class="activity-link" href={sitePath("projects/safe-home/")}>프로젝트 보기 <span aria-hidden="true">→</span></a></div>
+      </article>
+    ))}
+  </section>
+</Layout>
+
+<script>
+  const cloudPanel = document.querySelector('.cloud-panel');
+  if (cloudPanel) {
+    const nodes = Array.from(cloudPanel.querySelectorAll<HTMLButtonElement>('[data-cloud]'));
+    const details = Array.from(cloudPanel.querySelectorAll<HTMLElement>('[data-cloud-detail]'));
+    const select = (index: string) => {
+      nodes.forEach(node => node.setAttribute('aria-pressed', String(node.dataset.cloud === index)));
+      details.forEach(detail => { detail.hidden = detail.dataset.cloudDetail !== index; });
+    };
+    nodes.forEach(node => node.addEventListener('click', () => select(node.dataset.cloud ?? '0')));
+    select('0');
+    cloudPanel.classList.add('is-interactive');
+  }
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('has-entered');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -28px 0px' });
+
+    document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+  }
+</script>

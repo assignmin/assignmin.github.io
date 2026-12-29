@@ -1,0 +1,86 @@
+---
+import Layout from '../../components/Layout.astro';
+import { academicProjects, type AcademicProject } from '../../data/projects';
+import { sitePath } from '../../paths';
+
+interface Props {
+  project: AcademicProject;
+}
+
+export function getStaticPaths() {
+  return academicProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const projectList = sitePath('#projects');
+const relatedProject = academicProjects.find((entry) => entry.slug !== project.slug);
+---
+<Layout title={`${project.name} | 배정민`} description={project.description} image={project.image} type="article">
+  <article class="shell detail">
+    <a class="back" href={projectList}>← 프로젝트 경험</a>
+    <header class="detail-head">
+      <p class="eyebrow">{project.year} · {project.status}{project.team && ` · ${project.team}`}</p>
+      <h1>{project.name}<span class="accent">.</span></h1>
+      <p class="intro">{project.description}</p>
+      <div class="detail-meta">
+        <ul class="tags" aria-label={project.plannedStack ? "기획 기술 스택" : "사용 기술"}>
+          {project.plannedStack && <li class="stack-qualifier">기획 기술 스택</li>}
+          {project.stack.map((technology) => <li>{technology}</li>)}
+        </ul>
+        {project.repository && (
+          <a class="secondary detail-source" href={project.repository}>GitHub에서 소스 보기 <span aria-hidden="true">↗</span></a>
+        )}
+      </div>
+    </header>
+    {project.image && (
+      <figure class="detail-figure">
+        <img class="project-image" src={sitePath(project.image.path)} alt={project.image.alt}
+          width={project.image.width} height={project.image.height} />
+        {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
+      </figure>
+    )}
+    <div class="detail-content">
+      <section>
+        <h2>문제 정의</h2>
+        <p>{project.problem}</p>
+      </section>
+      <section>
+        <h2>{project.designOnly ? "기획 및 설계" : "구현 및 설계"}</h2>
+        <div>
+          <ul>{project.implementation.map((item) => <li>{item}</li>)}</ul>
+          {project.flow && (
+            <figure class="design-diagram service-flow">
+              <figcaption>서비스 기획 흐름</figcaption>
+              <ol>{project.flow.map((label) => <li>{label}</li>)}</ol>
+            </figure>
+          )}
+          {project.designDiagram && (
+            <figure class="design-diagram">
+              <figcaption>소스 코드의 클래스 관계</figcaption>
+              <div class="diagram-nodes">
+                <code>{project.designDiagram.child}</code>
+                <span>{project.designDiagram.relationship} <span aria-hidden="true">→</span></span>
+                <code>{project.designDiagram.parent}</code>
+              </div>
+            </figure>
+          )}
+        </div>
+      </section>
+      {project.contribution && <section><h2>팀 내 역할 및 협업</h2><p>{project.contribution}</p></section>}
+      {project.verification && <section><h2>{project.designOnly ? "당시 시연 범위" : "검증 및 한계"}</h2><p>{project.verification}</p></section>}
+      {project.next && <section><h2>다음 단계</h2><p>{project.next}</p></section>}
+    </div>
+    <div class="detail-links">
+      <a class="back" href={projectList}>← 프로젝트 목록으로 돌아가기</a>
+      {relatedProject && (
+        <a class="related-project" href={sitePath(`projects/${relatedProject.slug}/`)}>
+          <span>다른 프로젝트</span>
+          <strong>{relatedProject.name} <span aria-hidden="true">→</span></strong>
+        </a>
+      )}
+    </div>
+  </article>
+</Layout>
